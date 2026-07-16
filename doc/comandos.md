@@ -4,20 +4,19 @@ npm install
 # Subir PostgreSQL
 docker compose up -d
 
-# Compilar e iniciar
-npm run build && npm start
-
 # Ou desenvolvimento com hot-reload
 npm run dev
+
+#  Testar a api no ar: health
+http://localhost:3000/health
 
 # Testes
 npm test
 
 # Lint
 npm run lint
-Checklist atualizado no Sprint:
-- Configurar ambiente (Node.js, TypeScript)
-- Docker Compose com PostgreSQL
-- Estrutura de pastas conforme arquitetura
-- Conexão com o banco (pool pg)
-- ESLint + Prettier
+
+#  Testar criação de tarefa api/v1/tasks
+curl -X POST http://localhost:3000/api/v1/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"titulo":"","descricao":"Descrição","responsavel":"João"}'

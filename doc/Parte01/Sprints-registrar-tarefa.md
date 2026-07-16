@@ -10,15 +10,15 @@
 
 ## Bloco 2 — Core do Domínio
 
-- [ ] Script SQL de criação da tabela `tarefas`
-- [ ] `TaskModel.ts`
-- [ ] `TaskDTO.ts`
-- [ ] `TaskRepository.ts`
-- [ ] `TaskService.ts` (validações BR01–BR05, status sempre "Backlog")
-- [ ] `TaskController.ts`
-- [ ] `TaskRoutes.ts`
-- [ ] Hierarquia de exceções (`AppError`, `InvalidDataException`, `DatabaseException`)
-- [ ] Middleware global de tratamento de erros
+- [x] Script SQL de criação da tabela `tarefas`
+- [x] `TaskModel.ts`
+- [x] `TaskDTO.ts`
+- [x] `TaskRepository.ts`
+- [x] `TaskService.ts` (validações BR01–BR05, status sempre "Backlog")
+- [x] `TaskController.ts`
+- [x] `TaskRoutes.ts`
+- [x] Hierarquia de exceções (`AppError`, `InvalidDataException`, `DatabaseException`)
+- [x] Middleware global de tratamento de erros
 
 ## Bloco 3 — Qualidade
 
