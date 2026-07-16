@@ -2,11 +2,11 @@
 
 ## Bloco 1 — Setup e Foundation
 
-- [ ] Configurar ambiente (Node.js, TypeScript)
-- [ ] Docker Compose com PostgreSQL
-- [ ] Estrutura de pastas conforme arquitetura (modules/tasks + shared/)
-- [ ] Conexão com o banco (pool `pg`)
-- [ ] ESLint + Prettier
+- [x] Configurar ambiente (Node.js, TypeScript)
+- [x] Docker Compose com PostgreSQL
+- [x] Estrutura de pastas conforme arquitetura (modules/tasks + shared/)
+- [x] Conexão com o banco (pool `pg`)
+- [x] ESLint + Prettier
 
 ## Bloco 2 — Core do Domínio
 
