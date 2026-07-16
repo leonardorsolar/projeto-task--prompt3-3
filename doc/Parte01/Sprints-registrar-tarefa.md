@@ -1,0 +1,33 @@
+# Roadmap — Registrar Tarefa (1 dia)
+
+## Bloco 1 — Setup e Foundation
+
+- [ ] Configurar ambiente (Node.js, TypeScript)
+- [ ] Docker Compose com PostgreSQL
+- [ ] Estrutura de pastas conforme arquitetura (modules/tasks + shared/)
+- [ ] Conexão com o banco (pool `pg`)
+- [ ] ESLint + Prettier
+
+## Bloco 2 — Core do Domínio
+
+- [ ] Script SQL de criação da tabela `tarefas`
+- [ ] `TaskModel.ts`
+- [ ] `TaskDTO.ts`
+- [ ] `TaskRepository.ts`
+- [ ] `TaskService.ts` (validações BR01–BR05, status sempre "Backlog")
+- [ ] `TaskController.ts`
+- [ ] `TaskRoutes.ts`
+- [ ] Hierarquia de exceções (`AppError`, `InvalidDataException`, `DatabaseException`)
+- [ ] Middleware global de tratamento de erros
+
+## Bloco 3 — Qualidade
+
+- [ ] Testes unitários do `TaskService` (cobrindo AC01–AC05)
+- [ ] Testes de integração do `POST /api/v1/tasks`
+- [ ] Conferir cobertura (≥80% linha, ≥70% branch, 100% function no TaskService)
+
+## Bloco 4 — Documentação e Finalização
+
+- [ ] Documentar endpoint no Swagger/OpenAPI
+- [ ] README (instalação, execução, variáveis de ambiente, Docker Compose)
+- [ ] Revisão final e checklist de entrega
