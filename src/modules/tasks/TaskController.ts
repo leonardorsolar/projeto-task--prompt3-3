@@ -3,11 +3,7 @@ import { TaskService } from './TaskService';
 import { CreateTaskDTO } from './TaskDTO';
 
 export class TaskController {
-  private readonly taskService: TaskService;
-
-  constructor() {
-    this.taskService = new TaskService();
-  }
+  constructor(private readonly taskService: TaskService) {}
 
   create = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {

@@ -1,0 +1,231 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sistema de Gestão de Tarefas - API",
+    "description": "API REST para registro e gestão de tarefas da equipe",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Equipe de Desenvolvimento"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor de desenvolvimento"
+    }
+  ],
+  "paths": {
+    "/api/v1/tasks": {
+      "post": {
+        "tags": ["Tasks"],
+        "summary": "Registrar nova tarefa",
+        "description": "Cria uma nova tarefa no sistema com status inicial 'Backlog'",
+        "operationId": "createTask",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTaskRequest"
+              },
+              "examples": {
+                "exemplo1": {
+                  "summary": "Exemplo de criação de tarefa",
+                  "value": {
+                    "titulo": "Configurar ambiente CI",
+                    "descricao": "Configurar pipeline de build e deploy",
+                    "responsavel": "Leonardo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tarefa criada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                },
+                "example": {
+                  "id": "123e4567-e89b-12d3-a456-426614174000",
+                  "titulo": "Configurar ambiente CI",
+                  "descricao": "Configurar pipeline de build e deploy",
+                  "responsavel": "Leonardo",
+                  "status": "Backlog",
+                  "created_at": "2026-07-16T10:30:00.000Z",
+                  "updated_at": "2026-07-16T10:30:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "VALIDATION_ERROR",
+                    "message": "titulo é obrigatório",
+                    "details": "O campo titulo não foi informado",
+                    "timestamp": "2026-07-16T10:30:00.000Z",
+                    "path": "/api/v1/tasks"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Health check",
+        "description": "Verifica se a API está funcionando",
+        "operationId": "healthCheck",
+        "responses": {
+          "200": {
+            "description": "API funcionando",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateTaskRequest": {
+        "type": "object",
+        "required": ["titulo", "responsavel"],
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "description": "Título da tarefa",
+            "minLength": 1,
+            "maxLength": 255,
+            "example": "Configurar ambiente CI"
+          },
+          "descricao": {
+            "type": "string",
+            "description": "Descrição detalhada da tarefa",
+            "example": "Configurar pipeline de build e deploy"
+          },
+          "responsavel": {
+            "type": "string",
+            "description": "Nome do responsável pela tarefa",
+            "minLength": 1,
+            "maxLength": 255,
+            "example": "Leonardo"
+          }
+        }
+      },
+      "TaskResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identificador único da tarefa",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "titulo": {
+            "type": "string",
+            "description": "Título da tarefa",
+            "example": "Configurar ambiente CI"
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "description": "Descrição da tarefa",
+            "example": "Configurar pipeline de build e deploy"
+          },
+          "responsavel": {
+            "type": "string",
+            "description": "Responsável pela tarefa",
+            "example": "Leonardo"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status da tarefa",
+            "enum": ["Backlog", "A fazer", "Fazendo", "Teste", "Feito"],
+            "example": "Backlog"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data e hora de criação",
+            "example": "2026-07-16T10:30:00.000Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data e hora da última atualização",
+            "example": "2026-07-16T10:30:00.000Z"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Código do erro",
+                "example": "VALIDATION_ERROR"
+              },
+              "message": {
+                "type": "string",
+                "description": "Mensagem descritiva do erro",
+                "example": "titulo é obrigatório"
+              },
+              "details": {
+                "type": "string",
+                "description": "Detalhes adicionais do erro",
+                "example": "O campo titulo não foi informado"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Data e hora do erro",
+                "example": "2026-07-16T10:30:00.000Z"
+              },
+              "path": {
+                "type": "string",
+                "description": "Caminho da requisição",
+                "example": "/api/v1/tasks"
+              }
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "ok"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-07-16T10:30:00.000Z"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,10 +1,12 @@
-import { pool } from '../../shared/database/connection';
+import { Pool } from 'pg';
 import { Task } from './TaskModel';
 import { CreateTaskDTO } from './TaskDTO';
 import { DatabaseException } from '../../shared/errors/AppError';
 
 export class TaskRepository {
   private readonly table = 'tarefas';
+
+  constructor(private readonly pool: Pool) {}
 
   async create(data: CreateTaskDTO): Promise<Task> {
     const query = `
@@ -14,7 +16,7 @@ export class TaskRepository {
     `;
 
     try {
-      const result = await pool.query(query, [
+      const result = await this.pool.query(query, [
         data.titulo,
         data.descricao || null,
         data.responsavel,
@@ -33,7 +35,7 @@ export class TaskRepository {
     const query = `SELECT * FROM ${this.table} WHERE id = $1`;
 
     try {
-      const result = await pool.query(query, [id]);
+      const result = await this.pool.query(query, [id]);
       return result.rows[0] || null;
     } catch (error) {
       throw new DatabaseException(

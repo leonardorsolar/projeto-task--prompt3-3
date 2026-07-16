@@ -3,11 +3,7 @@ import { CreateTaskDTO, TaskResponseDTO } from './TaskDTO';
 import { InvalidDataException } from '../../shared/errors/AppError';
 
 export class TaskService {
-  private readonly taskRepository: TaskRepository;
-
-  constructor() {
-    this.taskRepository = new TaskRepository();
-  }
+  constructor(private readonly taskRepository: TaskRepository) {}
 
   async createTask(
     data: CreateTaskDTO,

@@ -22,12 +22,12 @@
 
 ## Bloco 3 — Qualidade
 
-- [ ] Testes unitários do `TaskService` (cobrindo AC01–AC05)
-- [ ] Testes de integração do `POST /api/v1/tasks`
-- [ ] Conferir cobertura (≥80% linha, ≥70% branch, 100% function no TaskService)
+- [x] Testes unitários do `TaskService` (cobrindo AC01–AC05)
+- [x] Testes de integração do `POST /api/v1/tasks`
+- [x] Conferir cobertura (≥80% linha, ≥70% branch, 100% function no TaskService)
 
 ## Bloco 4 — Documentação e Finalização
 
-- [ ] Documentar endpoint no Swagger/OpenAPI
-- [ ] README (instalação, execução, variáveis de ambiente, Docker Compose)
-- [ ] Revisão final e checklist de entrega
+- [x] Documentar endpoint no Swagger/OpenAPI
+- [x] README (instalação, execução, variáveis de ambiente, Docker Compose)
+- [x] Revisão final e checklist de entrega

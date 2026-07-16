@@ -47,6 +47,40 @@ export default [
     },
   },
 
+  {
+    files: ['src/**/*.test.ts'],
+
+    languageOptions: {
+      parser: tsParser,
+
+      parserOptions: {
+        project: './tsconfig.test.json',
+      },
+
+      globals: {
+        ...globals.node,
+        ...globals.jest,
+      },
+    },
+
+    plugins: {
+      '@typescript-eslint': tsPlugin,
+    },
+
+    rules: {
+      ...tsPlugin.configs.recommended.rules,
+
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_' },
+      ],
+
+      '@typescript-eslint/explicit-function-return-type': 'off',
+
+      '@typescript-eslint/no-explicit-any': 'error',
+    },
+  },
+
   prettierConfig,
 
   {
