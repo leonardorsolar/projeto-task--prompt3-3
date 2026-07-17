@@ -30,6 +30,22 @@ export class TaskService {
     };
   }
 
+  async listAll(): Promise<TaskResponseDTO[]> {
+    const tasks = await this.taskRepository.findAll();
+
+    console.log(`[Service] Listagem executada: ${tasks.length} tarefa(s) retornada(s)`);
+
+    return tasks.map((task) => ({
+      id: task.id,
+      titulo: task.titulo,
+      descricao: task.descricao,
+      responsavel: task.responsavel,
+      status: task.status,
+      created_at: task.created_at,
+      updated_at: task.updated_at,
+    }));
+  }
+
   private validateRequiredFields(data: CreateTaskDTO, path: string): void {
     if (!data.titulo || data.titulo.trim().length === 0) {
       throw new InvalidDataException('titulo', path);

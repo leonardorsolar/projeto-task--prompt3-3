@@ -13,6 +13,7 @@ describe('TaskService', () => {
     mockTaskRepository = {
       create: jest.fn(),
       findById: jest.fn(),
+      findAll: jest.fn(),
     } as unknown as jest.Mocked<TaskRepository>;
 
     taskService = new TaskService(mockTaskRepository);
@@ -180,6 +181,92 @@ describe('TaskService', () => {
       );
 
       expect(result.descricao).toBeNull();
+    });
+  });
+
+  describe('listAll', () => {
+    it('Deve retornar a lista de tarefas quando existem registros no banco (AC01)', async () => {
+      const mockTasks: Task[] = [
+        {
+          id: '123e4567-e89b-12d3-a456-426614174000',
+          titulo: 'Configurar ambiente CI',
+          descricao: 'Configurar pipeline de build',
+          responsavel: 'Leonardo',
+          status: 'Backlog',
+          started_at: null,
+          completed_at: null,
+          created_at: new Date('2026-07-16T10:30:00Z'),
+          updated_at: new Date('2026-07-16T10:30:00Z'),
+        },
+      ];
+
+      mockTaskRepository.findAll.mockResolvedValue(mockTasks);
+
+      const result = await taskService.listAll();
+
+      expect(result).toHaveLength(1);
+      expect(result[0].id).toBe(mockTasks[0].id);
+      expect(result[0].titulo).toBe(mockTasks[0].titulo);
+      expect(result[0].descricao).toBe(mockTasks[0].descricao);
+      expect(result[0].responsavel).toBe(mockTasks[0].responsavel);
+      expect(result[0].status).toBe(mockTasks[0].status);
+      expect(result[0].created_at).toBe(mockTasks[0].created_at);
+      expect(result[0].updated_at).toBe(mockTasks[0].updated_at);
+      expect(mockTaskRepository.findAll).toHaveBeenCalledTimes(1);
+    });
+
+    it('Deve retornar uma lista vazia quando não há tarefas cadastradas (AC02)', async () => {
+      mockTaskRepository.findAll.mockResolvedValue([]);
+
+      const result = await taskService.listAll();
+
+      expect(result).toHaveLength(0);
+      expect(mockTaskRepository.findAll).toHaveBeenCalledTimes(1);
+    });
+
+    it('Deve retornar todas as tarefas persistidas, sem aplicar filtro ou paginação (AC03)', async () => {
+      const mockTasks: Task[] = [
+        {
+          id: 'id-1',
+          titulo: 'Tarefa 1',
+          descricao: 'Descricao 1',
+          responsavel: 'Ana',
+          status: 'Backlog',
+          started_at: null,
+          completed_at: null,
+          created_at: new Date('2026-07-16T10:30:00Z'),
+          updated_at: new Date('2026-07-16T10:30:00Z'),
+        },
+        {
+          id: 'id-2',
+          titulo: 'Tarefa 2',
+          descricao: 'Descricao 2',
+          responsavel: 'Bruno',
+          status: 'Backlog',
+          started_at: null,
+          completed_at: null,
+          created_at: new Date('2026-07-16T11:00:00Z'),
+          updated_at: new Date('2026-07-16T11:00:00Z'),
+        },
+        {
+          id: 'id-3',
+          titulo: 'Tarefa 3',
+          descricao: null,
+          responsavel: 'Carla',
+          status: 'Backlog',
+          started_at: null,
+          completed_at: null,
+          created_at: new Date('2026-07-16T12:00:00Z'),
+          updated_at: new Date('2026-07-16T12:00:00Z'),
+        },
+      ];
+
+      mockTaskRepository.findAll.mockResolvedValue(mockTasks);
+
+      const result = await taskService.listAll();
+
+      expect(result).toHaveLength(3);
+      expect(mockTaskRepository.findAll).toHaveBeenCalledTimes(1);
     });
   });
 });

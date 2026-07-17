@@ -23,4 +23,17 @@ export class TaskController {
       next(error);
     }
   };
+
+  list = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      console.log(`[Controller] Request recebida: GET ${_req.path}`);
+
+      const tasks = await this.taskService.listAll();
+
+      console.log(`[Controller] Listagem retornada: ${tasks.length} tarefa(s)`);
+      res.status(200).json(tasks);
+    } catch (error) {
+      next(error);
+    }
+  };
 }

@@ -16,6 +16,57 @@
   ],
   "paths": {
     "/api/v1/tasks": {
+      "get": {
+        "tags": ["Tasks"],
+        "summary": "Listar todas as tarefas",
+        "description": "Retorna a lista de todas as tarefas persistidas no banco de dados",
+        "operationId": "listTasks",
+        "responses": {
+          "200": {
+            "description": "Lista de tarefas retornada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskResponse"
+                  }
+                },
+                "example": [
+                  {
+                    "id": "123e4567-e89b-12d3-a456-426614174000",
+                    "titulo": "Configurar ambiente CI",
+                    "descricao": "Configurar pipeline de build e deploy",
+                    "responsavel": "Leonardo",
+                    "status": "Backlog",
+                    "created_at": "2026-07-16T10:30:00.000Z",
+                    "updated_at": "2026-07-16T10:30:00.000Z"
+                  }
+                ]
+              }
+            }
+          },
+          "500": {
+            "description": "Erro interno do servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "DATABASE_ERROR",
+                    "message": "Erro ao consultar tarefas no banco de dados",
+                    "details": "Falha de conexão com o banco de dados",
+                    "timestamp": "2026-07-16T10:30:00.000Z",
+                    "path": "/api/v1/tasks"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "tags": ["Tasks"],
         "summary": "Registrar nova tarefa",

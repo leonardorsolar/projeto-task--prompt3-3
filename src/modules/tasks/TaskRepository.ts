@@ -45,4 +45,19 @@ export class TaskRepository {
       );
     }
   }
+
+  async findAll(): Promise<Task[]> {
+    const query = `SELECT * FROM ${this.table}`;
+
+    try {
+      const result = await this.pool.query(query);
+      return result.rows;
+    } catch (error) {
+      throw new DatabaseException(
+        'consultar tarefas',
+        '/api/v1/tasks',
+        error as Error
+      );
+    }
+  }
 }
